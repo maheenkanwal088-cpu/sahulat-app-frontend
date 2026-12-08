@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 8% 0%, rgba(255, 178, 30, 0.14), transparent 34%),
+      radial-gradient(circle at 96% 8%, rgba(45, 212, 191, 0.18), transparent 40%),
+      radial-gradient(circle at 50% 110%, rgba(11, 122, 117, 0.12), transparent 45%);
+    background-attachment: fixed;
+  }
+  /* Very faint jali (lattice) pattern behind the whole app */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%230B7A75' stroke-opacity='.07'%3E%3Cpath d='M32 4l28 28-28 28L4 32z'/%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold leading-tight tracking-tight;
+  }
+  ::selection {
+    background: #ffb21e;
+    color: #0a1f2e;
+  }
+  :focus-visible {
+    outline: 3px solid #ffb21e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[26px] border border-white bg-white/85 p-5 shadow-soft backdrop-blur-sm transition duration-300;
+  }
+  .card-lift {
+    @apply hover:-translate-y-1 hover:shadow-lift;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-brand to-brand-deep px-6 py-3 font-semibold text-white shadow-glow transition duration-300 hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-gold to-amber-400 px-6 py-3 font-semibold text-ink shadow-gold transition duration-300 hover:brightness-105 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink/10 bg-white/70 px-6 py-3 font-semibold text-ink backdrop-blur transition duration-300 hover:border-brand hover:text-brand active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-coral/30 bg-coral-soft/60 px-6 py-3 font-semibold text-coral-deep transition duration-300 hover:border-coral hover:bg-coral-soft active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-2xl border-0 bg-white px-4 py-3 text-ink shadow-sm ring-1 ring-ink/10 transition duration-200 placeholder:text-ink/35 focus:outline-none focus:ring-2 focus:ring-brand;
+  }
+  .chip {
+    @apply rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink/75 ring-1 ring-ink/10 transition duration-200 hover:-translate-y-0.5 hover:text-brand hover:ring-brand active:scale-95;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand via-brand-glow to-gold bg-clip-text text-transparent;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-ink/[0.07];
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent;
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+/* Honour the OS "reduce motion" setting for the CSS animations too */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
